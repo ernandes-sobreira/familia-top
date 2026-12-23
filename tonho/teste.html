@@ -34,8 +34,8 @@ navigator.mediaDevices.getUserMedia=async()=>{ini();return new MediaStream([dst.
 const pp=async i=>{ini();const b=await ctx.decodeAudioData(Uint8Array.from(atob(S[i]),c=>c.charCodeAt(0)).buffer);const n=ctx.createBufferSource();n.buffer=b;n.connect(dst);n.start();log('FALA '+i+' inicio');n.onended=()=>log('FALA '+i+' fim')};
 for(const k of ['error','warn']){const o=console[k];console[k]=(...a)=>{o(...a);try{log(k+': '+a.map(x=>x&&x.message||String(x)).join(' ').slice(0,300))}catch{}}}
 const of=fetch;window.fetch=async(...a)=>{const r=await of(...a);if(String(a[0]).includes('/tonho'))log('servidor '+r.status);return r};
-addEventListener('DOMContentLoaded',()=>{const q=document.createElement('div');q.innerHTML='<button>fala0</button><button>fala1</button><button>fala2</button><button>mostrar</button><div id=log></div>';document.body.append(q);
-[...q.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>i<3?pp(i):log('CONVERSAS '+localStorage['tonho:conversas']+' MEMORIA '+localStorage['tonho:memoria']));
+addEventListener('DOMContentLoaded',()=>{const q=document.createElement('div');q.innerHTML='<button>fala0</button><button>fala1</button><button>fala2</button><button>mostrar</button><button>semear</button><div id=log></div>';document.body.append(q);
+[...q.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>i<3?pp(i):i==4?(localStorage['tonho:conversas']=JSON.stringify([{id:1,data:'23/12/2026, 17:00',aprendida:false,falas:[{quem:'agent',texto:'Como era a casa do senhor no Ceara?'},{quem:'user',texto:'Era de taipa, coberta de palha. Minha mae cozinhava no fogao a lenha.'},{quem:'agent',texto:'E o senhor brincava de que?'},{quem:'user',texto:'De cavalo de pau. Hoje acordei com dor nas costas.'}]}]),location.reload()):log('CONVERSAS '+localStorage['tonho:conversas']+' MEMORIA '+localStorage['tonho:memoria']));
 new MutationObserver(()=>log('estado '+document.body.dataset.estado)).observe(document.body,{attributes:true,attributeFilter:['data-estado']})})
 })()</script></head><body data-estado="parado">
 <button id="botao" aria-label="Conversar">
